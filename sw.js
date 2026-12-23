@@ -1,5 +1,5 @@
 // Keeps the app's own files on the device, so it opens without a connection. Your data never passes through here.
-const CACHE = 'finances-f6cdf560d9db', FILES = ["/assets/index--dnMHHh1.css","/assets/index-CMxyM7wd.js","/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2","/assets/inter-latin-wght-normal-B-_oQOMI.woff2","/icon-180.png","/icon-192.png","/icon-512-maskable.png","/icon-512.png","/","/manifest.webmanifest"];
+const CACHE = 'finances-6a4afe1dd85a', FILES = ["/assets/index--dnMHHh1.css","/assets/index-CHJhvm6F.js","/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2","/assets/inter-latin-wght-normal-B-_oQOMI.woff2","/icon-180.png","/icon-192.png","/icon-512-maskable.png","/icon-512.png","/","/manifest.webmanifest"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('finances-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
